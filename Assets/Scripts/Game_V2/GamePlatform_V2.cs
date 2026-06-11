@@ -8,7 +8,6 @@ namespace iStick2War_V2
     {
         public static bool ForceMobileGameplayInEditor { get; set; }
         public static bool ShowPhoneWeaponButtonsOnDesktop { get; set; }
-        public static bool ShowMobileReloadUiOnDesktop { get; set; }
 
         public static bool UseMobileGameplayRules
         {
@@ -26,8 +25,5 @@ namespace iStick2War_V2
 
         public static bool ShouldShowPhoneWeaponArrows =>
             UseMobileGameplayRules || ShowPhoneWeaponButtonsOnDesktop;
-
-        public static bool ShouldUseMobileReloadUi =>
-            UseMobileGameplayRules || ShowMobileReloadUiOnDesktop;
     }
 }

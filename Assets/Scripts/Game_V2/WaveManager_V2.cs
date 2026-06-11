@@ -5018,7 +5018,7 @@ namespace iStick2War_V2
                 }
 
                 bool showReloadPrompt = _hero.ShouldShowReloadPrompt();
-                if (GamePlatform_V2.ShouldUseMobileReloadUi)
+                if (GamePlatform_V2.UseMobileGameplayRules)
                 {
                     showReloadPrompt = false;
                 }

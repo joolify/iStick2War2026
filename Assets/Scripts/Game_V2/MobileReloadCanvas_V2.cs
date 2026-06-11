@@ -4,11 +4,10 @@ using UnityEngine.UI;
 namespace iStick2War_V2
 {
     /*
-     * MobileReloadCanvas_V2 - center-screen reload button when the magazine is empty on mobile.
-     * Expects ReloadCanvas with ReloadButton. Visibility is driven from MobileGameplayBootstrap_V2.
-     * Also listens for direct touch on the button rect so reload works when UI EventSystem input is misconfigured.
+     * MobileReloadCanvas_V2 - legacy ReloadCanvas helper (scene object name: ReloadCanvas).
+     * Mobile/Android uses auto-reload in HeroController_V2; bootstrap calls HideReloadCanvasInScene on play.
      *
-     * NAVIGATION: MobileGameplayTouchInput_V2.cs, HeroInput_V2.cs, Hero_V2.cs
+     * NAVIGATION: MobileGameplayBootstrap_V2.cs, HeroController_V2.cs
      */
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-50)]
@@ -75,8 +74,7 @@ namespace iStick2War_V2
 
         private bool ShouldUseMobileReloadUi()
         {
-            return GamePlatform_V2.UseMobileGameplayRules ||
-                   GamePlatform_V2.ShowMobileReloadUiOnDesktop ||
+            return !GamePlatform_V2.UseMobileGameplayRules &&
                    _showOnDesktopForTesting;
         }
 
@@ -169,15 +167,7 @@ namespace iStick2War_V2
 
         private void OnReloadButtonClicked()
         {
-            ResolveHero();
-            if (_hero != null)
-            {
-                _hero.RequestManualReloadFromUi();
-                return;
-            }
-
-            MobileGameplayTouchInput_V2.EnsureInstance();
-            MobileGameplayTouchInput_V2.Instance?.QueueReload();
+            // Legacy UI — mobile uses HeroController_V2 auto-reload.
         }
 
         private void EnsurePhoneReloadRootFullScreen()
@@ -266,22 +256,24 @@ namespace iStick2War_V2
             rect.localScale = Vector3.one;
         }
 
-        public static MobileReloadCanvas_V2 EnsureFromScene()
+        // Disables ReloadCanvas (and optional PhoneReloadButton parent) when mobile auto-reload is active.
+        public static void HideReloadCanvasInScene()
         {
             Transform canvas = FindCanvasTransform();
             if (canvas == null)
             {
-                return null;
+                return;
             }
 
-            MobileReloadCanvas_V2 layout = canvas.GetComponent<MobileReloadCanvas_V2>();
-            if (layout == null)
+            Transform parent = canvas.parent;
+            if (parent != null &&
+                parent.name.Equals(PhoneReloadRootName, System.StringComparison.Ordinal))
             {
-                layout = canvas.gameObject.AddComponent<MobileReloadCanvas_V2>();
+                parent.gameObject.SetActive(false);
+                return;
             }
 
-            layout.Prepare();
-            return layout;
+            canvas.gameObject.SetActive(false);
         }
 
         private static Transform FindCanvasTransform()

@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Components;
 using iStick2War;
+using iStick2War_V2;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -235,19 +236,9 @@ namespace iStick2War_V2
                 _nextOutOfAmmoFeedbackAt = 0f;
             }
 
-            if (_model.isReloadPressed && _weaponSystem.CanReload())
+            if (TryHandleReloadRequest())
             {
-                _isShootLoopActive = false;
-                if (_weaponSystem.StartReload())
-                {
-                    AudioManager_V2.StopContinuousWeaponShot(_model.currentWeaponType);
-                    AudioManager_V2.PlayWeaponReload(_model.currentWeaponType);
-                    _outOfAmmoLatched = false;
-                    _view.StopShoot();
-                    _view.PlayReload();
-                    _stateMachine.ChangeState(HeroState.Reloading);
-                    return;
-                }
+                return;
             }
 
             // Require release before re-entering shooting after dry fire.
@@ -692,6 +683,42 @@ namespace iStick2War_V2
 
             edgePoint = origin;
             return false;
+        }
+
+        // Desktop: R when CanReload. Mobile: auto-reload when the magazine is empty (Spine reload via TryBeginWeaponReload).
+        private bool TryHandleReloadRequest()
+        {
+            bool wantsReload = _model.isReloadPressed;
+            if (!wantsReload &&
+                GamePlatform_V2.UseMobileGameplayRules &&
+                _model.currentAmmo <= 0)
+            {
+                wantsReload = true;
+            }
+
+            if (!wantsReload || !_weaponSystem.CanReload())
+            {
+                return false;
+            }
+
+            return TryBeginWeaponReload();
+        }
+
+        private bool TryBeginWeaponReload()
+        {
+            _isShootLoopActive = false;
+            if (!_weaponSystem.StartReload())
+            {
+                return false;
+            }
+
+            AudioManager_V2.StopContinuousWeaponShot(_model.currentWeaponType);
+            AudioManager_V2.PlayWeaponReload(_model.currentWeaponType);
+            _outOfAmmoLatched = false;
+            _view.StopShoot();
+            _view.PlayReload();
+            _stateMachine.ChangeState(HeroState.Reloading);
+            return true;
         }
 
         private void HandleWeaponReloadCompleted(WeaponType weaponType)

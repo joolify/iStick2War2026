@@ -66,7 +66,6 @@ namespace iStick2War_V2
         private Vector2 _botMove;
         private bool _botShootHeld;
         private bool _botReloadPressed;
-        private bool _manualReloadFromUi;
         private bool _manualSwitchNextWeaponFromUi;
         private bool _manualSwitchPreviousWeaponFromUi;
 
@@ -82,12 +81,6 @@ namespace iStick2War_V2
             _botMove = move;
             _botShootHeld = shootHeld;
             _botReloadPressed = reloadPressed;
-        }
-
-        // Mobile reload UI can fire after HeroInput_V2.Tick in the same frame; keep a one-frame latch.
-        public void RequestManualReloadFromUi()
-        {
-            _manualReloadFromUi = true;
         }
 
         public void RequestSwitchNextWeaponFromUi()
@@ -128,8 +121,6 @@ namespace iStick2War_V2
             }
 
             ApplyQueuedWeaponSwitchButtons();
-            ApplyQueuedReloadButton();
-            ApplyManualReloadFromUi();
             ApplyManualWeaponSwitchFromUi();
         }
 
@@ -150,31 +141,6 @@ namespace iStick2War_V2
             {
                 IsSwitchPreviousWeaponPressed = true;
             }
-        }
-
-        private void ApplyQueuedReloadButton()
-        {
-            MobileGameplayTouchInput_V2 touch = MobileGameplayTouchInput_V2.Instance;
-            if (touch == null)
-            {
-                return;
-            }
-
-            if (touch.ConsumeReload())
-            {
-                IsReloadPressed = true;
-            }
-        }
-
-        private void ApplyManualReloadFromUi()
-        {
-            if (!_manualReloadFromUi)
-            {
-                return;
-            }
-
-            IsReloadPressed = true;
-            _manualReloadFromUi = false;
         }
 
         private void ApplyManualWeaponSwitchFromUi()

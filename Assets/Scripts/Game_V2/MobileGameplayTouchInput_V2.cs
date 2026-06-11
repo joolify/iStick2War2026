@@ -22,7 +22,6 @@ namespace iStick2War_V2
         private Vector2 _combatAimScreenPoint;
         private bool _switchNextWeaponQueued;
         private bool _switchPreviousWeaponQueued;
-        private bool _reloadQueued;
 
         public static MobileGameplayTouchInput_V2 Instance => s_instance;
 
@@ -63,11 +62,6 @@ namespace iStick2War_V2
             _switchPreviousWeaponQueued = true;
         }
 
-        public void QueueReload()
-        {
-            _reloadQueued = true;
-        }
-
         public bool ConsumeSwitchNextWeapon()
         {
             if (!_switchNextWeaponQueued)
@@ -87,17 +81,6 @@ namespace iStick2War_V2
             }
 
             _switchPreviousWeaponQueued = false;
-            return true;
-        }
-
-        public bool ConsumeReload()
-        {
-            if (!_reloadQueued)
-            {
-                return false;
-            }
-
-            _reloadQueued = false;
             return true;
         }
 
