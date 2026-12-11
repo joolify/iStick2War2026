@@ -960,8 +960,32 @@ public class ParatrooperView_V2 : MonoBehaviour
 
         ClearCrosshairSkeletonSlot();
 
+        UpdateBodyPartHitboxFollowerMode(state);
+
         LogAnimation($"[ParatrooperView_V2] SetAnimation track={trackIndex}, state={state}, clip={nextAnimation.Name}, loop={loop}");
         LogActiveTracks($"after SetAnimation ({state})");
+    }
+
+    // Frozen bbox is correct for Shoot + IK; Grenade/Run need live Spine bbox sync so hero rays hit the visible pose.
+    private void UpdateBodyPartHitboxFollowerMode(StickmanBodyState state)
+    {
+        if (_skeletonAnimation == null)
+        {
+            return;
+        }
+
+        bool liveHitboxes =
+            state == StickmanBodyState.Grenade ||
+            state == StickmanBodyState.Run ||
+            state == StickmanBodyState.Land;
+
+        if (liveHitboxes)
+        {
+            _skeletonAnimation.LateUpdate();
+        }
+
+        Paratrooper root = GetComponentInParent<Paratrooper>();
+        root?.SetBodyPartBoundingBoxFollowersLive(liveHitboxes);
     }
 
     // Full-body land on track 0; after GlideDie death, random E/land_fall_down_back* impact (not E/land).

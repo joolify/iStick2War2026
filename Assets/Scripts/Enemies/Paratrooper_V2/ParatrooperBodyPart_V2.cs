@@ -333,25 +333,52 @@ public class ParatrooperBodyPart_V2 : MonoBehaviour
         }
     }
 
-    private void StabilizeBoundingBoxFollowerCollider()
+    // Full-body clips (grenade throw, run) move bones far from the frozen bbox; live follower keeps hero shots hittable.
+    public void SetLiveBoundingBoxFollower(bool live)
     {
-        if (!_freezeBoundingBoxFollowerAtStartup)
-        {
-            return;
-        }
-
-        _boundingBoxFollower = GetComponent<BoundingBoxFollower>();
+        EnsureBoundingBoxFollowerReference();
         if (_boundingBoxFollower == null)
         {
             return;
         }
 
-        // BoundingBoxFollower can disable/destroy colliders when slot attachments change.
-        // We initialize once and then freeze its state to keep body-part hitboxes stable.
-        _boundingBoxFollower.Initialize(true);
-        _boundingBoxFollower.clearStateOnDisable = false;
+        if (live)
+        {
+            _boundingBoxFollower.clearStateOnDisable = false;
+            if (!_boundingBoxFollower.enabled)
+            {
+                _boundingBoxFollower.enabled = true;
+                _boundingBoxFollower.Initialize(true);
+            }
 
-        var polygonColliders = GetComponents<PolygonCollider2D>();
+            EnablePolygonColliders();
+            return;
+        }
+
+        if (_freezeBoundingBoxFollowerAtStartup)
+        {
+            if (_boundingBoxFollower.enabled)
+            {
+                _boundingBoxFollower.Initialize(true);
+            }
+
+            _boundingBoxFollower.clearStateOnDisable = false;
+            _boundingBoxFollower.enabled = false;
+            EnablePolygonColliders();
+        }
+    }
+
+    private void EnsureBoundingBoxFollowerReference()
+    {
+        if (_boundingBoxFollower == null)
+        {
+            _boundingBoxFollower = GetComponent<BoundingBoxFollower>();
+        }
+    }
+
+    private void EnablePolygonColliders()
+    {
+        PolygonCollider2D[] polygonColliders = GetComponents<PolygonCollider2D>();
         for (int i = 0; i < polygonColliders.Length; i++)
         {
             if (polygonColliders[i] != null)
@@ -359,11 +386,31 @@ public class ParatrooperBodyPart_V2 : MonoBehaviour
                 polygonColliders[i].enabled = true;
             }
         }
+    }
 
+    private void StabilizeBoundingBoxFollowerCollider()
+    {
+        if (!_freezeBoundingBoxFollowerAtStartup)
+        {
+            return;
+        }
+
+        EnsureBoundingBoxFollowerReference();
+        if (_boundingBoxFollower == null)
+        {
+            return;
+        }
+
+        // BoundingBoxFollower can disable/destroy colliders when slot attachments change.
+        // We initialize once and then freeze its state to keep body-part hitboxes stable during MP40 + IK.
+        _boundingBoxFollower.Initialize(true);
+        _boundingBoxFollower.clearStateOnDisable = false;
+        EnablePolygonColliders();
         _boundingBoxFollower.enabled = false;
 
         if (_debugHitReaction)
         {
+            PolygonCollider2D[] polygonColliders = GetComponents<PolygonCollider2D>();
             Debug.Log($"[ParatrooperBodyPart_V2] Frozen BoundingBoxFollower on '{name}', colliders={polygonColliders.Length}.");
         }
     }
@@ -403,11 +450,7 @@ public class ParatrooperBodyPart_V2 : MonoBehaviour
 
     private void TryRecoverColliderFromBoundingBoxFollower()
     {
-        if (_boundingBoxFollower == null)
-        {
-            _boundingBoxFollower = GetComponent<BoundingBoxFollower>();
-        }
-
+        EnsureBoundingBoxFollowerReference();
         if (_boundingBoxFollower == null)
         {
             Debug.LogWarning($"[ParatrooperBodyPart_V2] Collider watchdog: no BoundingBoxFollower on '{name}', cannot rebuild collider.");
@@ -417,17 +460,9 @@ public class ParatrooperBodyPart_V2 : MonoBehaviour
         bool wasEnabled = _boundingBoxFollower.enabled;
         _boundingBoxFollower.enabled = true;
         _boundingBoxFollower.Initialize(true);
+        EnablePolygonColliders();
 
-        var polygonColliders = GetComponents<PolygonCollider2D>();
-        for (int i = 0; i < polygonColliders.Length; i++)
-        {
-            if (polygonColliders[i] != null)
-            {
-                polygonColliders[i].enabled = true;
-            }
-        }
-
-        if (_freezeBoundingBoxFollowerAtStartup)
+        if (_freezeBoundingBoxFollowerAtStartup && !wasEnabled)
         {
             _boundingBoxFollower.clearStateOnDisable = false;
             _boundingBoxFollower.enabled = false;

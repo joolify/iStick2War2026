@@ -8,7 +8,7 @@ namespace iStick2War_V2
      */
     internal static class HeroCombatCameraReach_V2
     {
-        public const float DefaultFlamethrowerViewReachFraction = 0.7f;
+        public const float DefaultFlamethrowerViewReachFraction = 0.805f;
 
         // Caps weapon range to the distance from origin to the combat view edge along the shot ray.
         public static float ClampShotRangeToCombatView(

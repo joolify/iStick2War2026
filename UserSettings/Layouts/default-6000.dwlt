@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 254
+  controlID: 165
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 255
+  controlID: 166
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 256
+  controlID: 55
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -697,89 +697,56 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -89548
-      - m_Data: -89532
-      - m_Data: -88774
-      - m_Data: -88614
-      - m_Data: -87856
-      - m_Data: -87684
-      - m_Data: -86926
-      - m_Data: -86910
-      - m_Data: -80030
-      - m_Data: -80014
-      - m_Data: -79256
-      - m_Data: -79096
-      - m_Data: -78338
-      - m_Data: -78166
-      - m_Data: -77408
-      - m_Data: -77392
-      - m_Data: -50222
-      - m_Data: -37178
-      - m_Data: -36684
+      - m_Data: -67996
+      - m_Data: -67504
+      - m_Data: -66626
+      - m_Data: -66558
+      - m_Data: -64168
+      - m_Data: -64152
+      - m_Data: -63394
+      - m_Data: -63218
+      - m_Data: -62456
+      - m_Data: -62280
+      - m_Data: -61518
+      - m_Data: -61496
+      - m_Data: -40752
+      - m_Data: -40260
+      - m_Data: -39382
+      - m_Data: -39314
+      - m_Data: -37680
+      - m_Data: -37664
+      - m_Data: -36906
+      - m_Data: -36744
+      - m_Data: -35982
       - m_Data: -35806
-      - m_Data: -35738
-      - m_Data: -32956
-      - m_Data: -32940
-      - m_Data: -32182
-      - m_Data: -32016
-      - m_Data: -31258
-      - m_Data: -31086
-      - m_Data: -30328
-      - m_Data: -30312
-      - m_Data: -26742
-      - m_Data: -26248
-      - m_Data: -25370
-      - m_Data: -25302
-      - m_Data: -23700
-      - m_Data: -23684
-      - m_Data: -22926
-      - m_Data: -22760
-      - m_Data: -22002
-      - m_Data: -21830
-      - m_Data: -21072
-      - m_Data: -21056
-      - m_Data: -19288
-      - m_Data: -19272
-      - m_Data: -18514
-      - m_Data: -18348
-      - m_Data: -17586
-      - m_Data: -17410
-      - m_Data: -16648
-      - m_Data: -16626
-      - m_Data: -14722
-      - m_Data: -14706
-      - m_Data: -13948
-      - m_Data: -13782
-      - m_Data: -13024
-      - m_Data: -12852
-      - m_Data: -12094
-      - m_Data: -12078
-      - m_Data: -10094
-      - m_Data: -10078
-      - m_Data: -9320
-      - m_Data: -9154
-      - m_Data: -8396
-      - m_Data: -8224
-      - m_Data: -7466
-      - m_Data: -7450
-      - m_Data: -6018
-      - m_Data: -6002
-      - m_Data: -5244
-      - m_Data: -5078
-      - m_Data: -4312
-      - m_Data: -4132
-      - m_Data: -3366
-      - m_Data: -3340
+      - m_Data: -35044
+      - m_Data: -35022
+      - m_Data: -14848
+      - m_Data: -14832
+      - m_Data: -14740
+      - m_Data: -13546
+      - m_Data: -9900
+      - m_Data: -9412
+      - m_Data: -8534
+      - m_Data: -8466
+      - m_Data: -6824
+      - m_Data: -6808
+      - m_Data: -6050
+      - m_Data: -5890
+      - m_Data: -5124
+      - m_Data: -4944
+      - m_Data: -4178
+      - m_Data: -4152
       - m_Data: -1606
-      - m_Data: 99592
-      - m_Data: 99996
-      - m_Data: 139598
-      - m_Data: 140430
-      - m_Data: 141306
-      - m_Data: 158324
-      - m_Data: 158510
-      - m_Data: 158538
-      - m_Data: 159168
+      - m_Data: 79940
+      - m_Data: 80168
+      - m_Data: 80184
+      - m_Data: 80208
+      - m_Data: 81074
+      - m_Data: 81170
+      - m_Data: 81342
+      - m_Data: 103094
+      - m_Data: 103498
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1136,7 +1103,7 @@ MonoBehaviour:
       sizeOverridden: 0
     - dockPosition: 1
       containerId: overlay-container--right
-      displayed: 0
+      displayed: 1
       id: AINavigationOverlay
       index: 4
       contents: '{"m_Layout":4,"m_Collapsed":false,"m_Folded":false,"m_Floating":false,"m_FloatingSnapOffset":{"x":0.0,"y":0.0},"m_SnapOffsetDelta":{"x":0.0,"y":0.0},"m_FloatingSnapCorner":0,"m_Size":{"x":0.0,"y":0.0},"m_SizeOverridden":false}'
@@ -1373,9 +1340,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 995.99475, y: 551.04346, z: -2.6648657}
+    m_Target: {x: 0.80212355, y: -0.28667817, z: 0.09331514}
     speed: 2
-    m_Value: {x: 995.99475, y: 551.04346, z: -2.6648657}
+    m_Value: {x: -1.0729637, y: 1.1893548, z: 0.09923874}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1426,9 +1393,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 347.8808
+    m_Target: 5.506632
     speed: 2
-    m_Value: 347.8808
+    m_Value: 4.9142838
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1511,7 +1478,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/Hero
+    - Assets/Sprites/Weapons
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1521,33 +1488,33 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 57
   m_LastFolders:
-  - Assets/Scripts/Hero
+  - Assets/Sprites/Weapons
   m_LastFoldersGridSize: 57
   m_LastProjectPath: C:\repos\iStick2War2026
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 868}
+    scrollPos: {x: 0, y: 1320}
     m_SelectedIDs:
-    - m_Data: 58236
+    - m_Data: 58272
     m_LastClickedID:
-      m_Data: 58236
+      m_Data: 58272
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 62786
-    - m_Data: 62788
-    - m_Data: 62790
-    - m_Data: 62792
-    - m_Data: 62794
-    - m_Data: 62796
-    - m_Data: 62798
-    - m_Data: 62800
-    - m_Data: 62802
-    - m_Data: 62804
-    - m_Data: 62806
-    - m_Data: 62808
-    - m_Data: 62810
+    - m_Data: 57464
+    - m_Data: 57466
+    - m_Data: 57468
+    - m_Data: 57470
+    - m_Data: 57472
+    - m_Data: 57474
+    - m_Data: 57476
+    - m_Data: 57478
+    - m_Data: 57480
+    - m_Data: 57482
+    - m_Data: 57484
+    - m_Data: 57486
+    - m_Data: 57488
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1581,19 +1548,19 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 62786
-    - m_Data: 62788
-    - m_Data: 62790
-    - m_Data: 62792
-    - m_Data: 62794
-    - m_Data: 62796
-    - m_Data: 62798
-    - m_Data: 62800
-    - m_Data: 62802
-    - m_Data: 62804
-    - m_Data: 62806
-    - m_Data: 62808
-    - m_Data: 62810
+    - m_Data: 57464
+    - m_Data: 57466
+    - m_Data: 57468
+    - m_Data: 57470
+    - m_Data: 57472
+    - m_Data: 57474
+    - m_Data: 57476
+    - m_Data: 57478
+    - m_Data: 57480
+    - m_Data: 57482
+    - m_Data: 57484
+    - m_Data: 57486
+    - m_Data: 57488
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1624,7 +1591,7 @@ MonoBehaviour:
     m_SelectedInstanceIDs: []
     m_LastClickedEntityId:
       m_Data: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 52100
     - m_Data: 52094

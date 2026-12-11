@@ -4,8 +4,8 @@ using UnityEngine.UI;
 namespace iStick2War_V2
 {
     /*
-     * PhoneWeaponArrowsCanvasLayout_V2 - bottom-left weapon switch buttons for mobile.
-     * Expects PhoneWeaponArrowsCanvas with LeftArrowButton and RightArrowButton.
+     * PhoneWeaponArrowsCanvasLayout_V2 - left-middle vertical weapon switch buttons for mobile.
+     * Expects PhoneWeaponArrowsCanvas with UpArrowButton (previous) and DownArrowButton (next).
      * Direct touch/mouse on button rects when EventSystem input is misconfigured on device builds.
      *
      * NAVIGATION: MobileGameplayTouchInput_V2.cs, HeroInput_V2.cs
@@ -16,21 +16,24 @@ namespace iStick2War_V2
     public sealed class PhoneWeaponArrowsCanvasLayout_V2 : MonoBehaviour
     {
         private const string CanvasObjectName = "PhoneWeaponArrowsCanvas";
-        private const string LeftArrowButtonName = "LeftArrowButton";
-        private const string RightArrowButtonName = "RightArrowButton";
+        private const string UpArrowButtonName = "UpArrowButton";
+        private const string DownArrowButtonName = "DownArrowButton";
+        private const string LegacyLeftArrowButtonName = "LeftArrowButton";
+        private const string LegacyRightArrowButtonName = "RightArrowButton";
 
         [SerializeField] private float _leftPadding = 48f;
-        [SerializeField] private float _bottomPadding = 36f;
         [SerializeField] private float _buttonSize = 112f;
         [SerializeField] private float _buttonSpacing = 16f;
-        // Keep visible on desktop so Left/Right arrow buttons can be clicked in Play Mode (mouse = touch on UI).
+        // Keep visible on desktop so arrow buttons can be clicked in Play Mode (mouse = touch on UI).
         [SerializeField] private bool _showOnDesktopForTesting = true;
+
+        private static PhoneWeaponArrowsCanvasLayout_V2 s_activeLayout;
 
         private bool _wired;
         private Hero_V2 _hero;
         private int _lastVisibleWeaponCount = -1;
-        private RectTransform _leftArrowButtonRect;
-        private RectTransform _rightArrowButtonRect;
+        private RectTransform _upArrowButtonRect;
+        private RectTransform _downArrowButtonRect;
 
         private void Awake()
         {
@@ -39,7 +42,69 @@ namespace iStick2War_V2
 
         private void OnEnable()
         {
+            s_activeLayout = this;
             ApplyIfNeeded();
+        }
+
+        private void OnDisable()
+        {
+            if (s_activeLayout == this)
+            {
+                s_activeLayout = null;
+            }
+        }
+
+        public static bool IsScreenPointOverWeaponSwitchButton(Vector2 screenPoint)
+        {
+            return s_activeLayout != null && s_activeLayout.ContainsWeaponSwitchButton(screenPoint);
+        }
+
+        private bool ContainsWeaponSwitchButton(Vector2 screenPoint)
+        {
+            CacheButtonRectsIfNeeded();
+            return ContainsScreenPoint(_upArrowButtonRect, screenPoint) ||
+                   ContainsScreenPoint(_downArrowButtonRect, screenPoint);
+        }
+
+        private void CacheButtonRectsIfNeeded()
+        {
+            if (_upArrowButtonRect != null && _downArrowButtonRect != null)
+            {
+                return;
+            }
+
+            Transform safeArea = transform.Find("SafeAreaRoot");
+            if (safeArea == null)
+            {
+                return;
+            }
+
+            _upArrowButtonRect = FindButtonRect(safeArea, UpArrowButtonName);
+            _downArrowButtonRect = FindButtonRect(safeArea, DownArrowButtonName);
+        }
+
+        private static bool ContainsScreenPoint(RectTransform buttonRect, Vector2 screenPoint)
+        {
+            if (buttonRect == null || !buttonRect.gameObject.activeInHierarchy)
+            {
+                return false;
+            }
+
+            return RectTransformUtility.RectangleContainsScreenPoint(
+                buttonRect,
+                screenPoint,
+                ResolveEventCamera(buttonRect));
+        }
+
+        private void NotifyCombatTouchConsumedByWeaponUi()
+        {
+            MobileGameplayTouchInput_V2 touch = MobileGameplayTouchInput_V2.Instance;
+            if (touch == null)
+            {
+                return;
+            }
+
+            touch.ClearCombatTouchAfterUiTap();
         }
 
         public void ApplyIfNeeded()
@@ -53,6 +118,7 @@ namespace iStick2War_V2
 
             MobileGameplayTouchInput_V2.EnsureInstance();
             EnsureCanvasReady();
+            HideLegacyHorizontalArrowButtons();
             LayoutButtons();
             WireButtonsIfNeeded();
             RefreshWeaponSwitchButtonVisibility();
@@ -122,8 +188,16 @@ namespace iStick2War_V2
             }
 
             StretchFull(safeArea);
-            ReparentButtonIfNeeded(transform, safeArea, LeftArrowButtonName);
-            ReparentButtonIfNeeded(transform, safeArea, RightArrowButtonName);
+            ReparentButtonIfNeeded(transform, safeArea, UpArrowButtonName);
+            ReparentButtonIfNeeded(transform, safeArea, DownArrowButtonName);
+        }
+
+        private void HideLegacyHorizontalArrowButtons()
+        {
+            Transform safeArea = transform.Find("SafeAreaRoot");
+            Transform searchRoot = safeArea != null ? safeArea : transform;
+            SetButtonActive(searchRoot, LegacyLeftArrowButtonName, false);
+            SetButtonActive(searchRoot, LegacyRightArrowButtonName, false);
         }
 
         private void LayoutButtons()
@@ -134,22 +208,21 @@ namespace iStick2War_V2
                 return;
             }
 
-            RectTransform left = FindButtonRect(safeArea, LeftArrowButtonName);
-            RectTransform right = FindButtonRect(safeArea, RightArrowButtonName);
-            if (left == null || right == null)
+            RectTransform up = FindButtonRect(safeArea, UpArrowButtonName);
+            RectTransform down = FindButtonRect(safeArea, DownArrowButtonName);
+            if (up == null || down == null)
             {
                 return;
             }
 
             float half = _buttonSize * 0.5f;
-            float leftX = _leftPadding + half;
-            float rightX = leftX + _buttonSize + _buttonSpacing;
-            float y = _bottomPadding + half;
+            float x = _leftPadding + half;
+            float columnHalfHeight = _buttonSize + _buttonSpacing * 0.5f;
 
-            ApplyBottomLeftButtonLayout(left, leftX, y, _buttonSize);
-            ApplyBottomLeftButtonLayout(right, rightX, y, _buttonSize);
-            _leftArrowButtonRect = left;
-            _rightArrowButtonRect = right;
+            ApplyLeftMiddleButtonLayout(up, x, columnHalfHeight, _buttonSize);
+            ApplyLeftMiddleButtonLayout(down, x, -columnHalfHeight, _buttonSize);
+            _upArrowButtonRect = up;
+            _downArrowButtonRect = down;
         }
 
         private void RefreshWeaponSwitchButtonVisibility()
@@ -169,8 +242,8 @@ namespace iStick2War_V2
 
             _lastVisibleWeaponCount = weaponCount;
             bool showButtons = weaponCount > 1;
-            SetButtonActive(safeArea, LeftArrowButtonName, showButtons);
-            SetButtonActive(safeArea, RightArrowButtonName, showButtons);
+            SetButtonActive(safeArea, UpArrowButtonName, showButtons);
+            SetButtonActive(safeArea, DownArrowButtonName, showButtons);
         }
 
         private void ResolveHero()
@@ -210,13 +283,14 @@ namespace iStick2War_V2
                 return;
             }
 
-            WireButton(safeArea, LeftArrowButtonName, OnPreviousWeaponButtonClicked);
-            WireButton(safeArea, RightArrowButtonName, OnNextWeaponButtonClicked);
+            WireButton(safeArea, UpArrowButtonName, OnPreviousWeaponButtonClicked);
+            WireButton(safeArea, DownArrowButtonName, OnNextWeaponButtonClicked);
             _wired = true;
         }
 
         private void OnPreviousWeaponButtonClicked()
         {
+            NotifyCombatTouchConsumedByWeaponUi();
             ResolveHero();
             if (_hero != null)
             {
@@ -230,6 +304,7 @@ namespace iStick2War_V2
 
         private void OnNextWeaponButtonClicked()
         {
+            NotifyCombatTouchConsumedByWeaponUi();
             ResolveHero();
             if (_hero != null)
             {
@@ -243,22 +318,22 @@ namespace iStick2War_V2
 
         private void TryHandleDirectWeaponSwitchPointer()
         {
-            if (_leftArrowButtonRect == null || _rightArrowButtonRect == null)
+            if (_upArrowButtonRect == null || _downArrowButtonRect == null)
             {
                 Transform safeArea = transform.Find("SafeAreaRoot");
                 if (safeArea != null)
                 {
-                    _leftArrowButtonRect = FindButtonRect(safeArea, LeftArrowButtonName);
-                    _rightArrowButtonRect = FindButtonRect(safeArea, RightArrowButtonName);
+                    _upArrowButtonRect = FindButtonRect(safeArea, UpArrowButtonName);
+                    _downArrowButtonRect = FindButtonRect(safeArea, DownArrowButtonName);
                 }
             }
 
-            if (TryHandleDirectPointerOnButton(_leftArrowButtonRect, OnPreviousWeaponButtonClicked))
+            if (TryHandleDirectPointerOnButton(_upArrowButtonRect, OnPreviousWeaponButtonClicked))
             {
                 return;
             }
 
-            TryHandleDirectPointerOnButton(_rightArrowButtonRect, OnNextWeaponButtonClicked);
+            TryHandleDirectPointerOnButton(_downArrowButtonRect, OnNextWeaponButtonClicked);
         }
 
         private static bool TryHandleDirectPointerOnButton(RectTransform buttonRect, UnityEngine.Events.UnityAction onClicked)
@@ -357,13 +432,17 @@ namespace iStick2War_V2
             return null;
         }
 
-        private static void ApplyBottomLeftButtonLayout(RectTransform buttonRect, float x, float y, float buttonSize)
+        private static void ApplyLeftMiddleButtonLayout(
+            RectTransform buttonRect,
+            float xFromLeftEdge,
+            float yOffsetFromVerticalCenter,
+            float buttonSize)
         {
-            buttonRect.anchorMin = Vector2.zero;
-            buttonRect.anchorMax = Vector2.zero;
+            buttonRect.anchorMin = new Vector2(0f, 0.5f);
+            buttonRect.anchorMax = new Vector2(0f, 0.5f);
             buttonRect.pivot = new Vector2(0.5f, 0.5f);
             buttonRect.sizeDelta = new Vector2(buttonSize, buttonSize);
-            buttonRect.anchoredPosition = new Vector2(x, y);
+            buttonRect.anchoredPosition = new Vector2(xFromLeftEdge, yOffsetFromVerticalCenter);
             buttonRect.localScale = Vector3.one;
         }
 

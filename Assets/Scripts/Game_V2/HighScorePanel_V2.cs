@@ -7,10 +7,10 @@ namespace iStick2War_V2
      * HighScorePanel_V2 (Survival high-score overlay)
      *
      * PURPOSE:
-     * Lives on the HighScore V2 root in MainMenuScene. Refreshes TMP labels from SurvivalHighScoreService_V2
-     * whenever the panel is shown.
+     * Lives on the HighScore V2 root in MainMenuScene. Refreshes TMP labels and HighScoreGrid from
+     * SurvivalHighScoreService_V2 whenever the panel is shown.
      *
-     * NAVIGATION: MainMenu_V2.HandleShowHighScore / HandleHideHighScore; SurvivalHighScoreService_V2.cs
+     * NAVIGATION: MainMenu_V2.HandleShowHighScore / HandleHideHighScore; HighScoreGrid_V2.cs
      */
     [AddComponentMenu("iStick2War/High Score Panel V2")]
     public sealed class HighScorePanel_V2 : MonoBehaviour
@@ -60,6 +60,8 @@ namespace iStick2War_V2
                     ? string.Format(_killsFormat, bestKills)
                     : string.Empty;
             }
+
+            HighScoreGrid_V2.RefreshUnderPanel(transform);
         }
 
         private void ResolveReferencesIfNeeded()

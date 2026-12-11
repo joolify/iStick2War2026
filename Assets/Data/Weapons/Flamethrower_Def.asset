@@ -19,7 +19,7 @@ MonoBehaviour:
   _reloadDuration: 0.5
   _baseDamage: 14
   _damageVsAircraft: 10
-  _range: 55
+  _range: 63.25
   _maxReserveAmmo: 120
   _startingMagazineAmmo: 0
   _startingReserveAmmo: 0

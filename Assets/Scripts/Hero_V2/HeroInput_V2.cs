@@ -122,6 +122,19 @@ namespace iStick2War_V2
 
             ApplyQueuedWeaponSwitchButtons();
             ApplyManualWeaponSwitchFromUi();
+            ClearShootInputWhenWeaponSwitchPressed();
+        }
+
+        private void ClearShootInputWhenWeaponSwitchPressed()
+        {
+            if (!IsSwitchNextWeaponPressed && !IsSwitchPreviousWeaponPressed)
+            {
+                return;
+            }
+
+            IsShootingPressed = false;
+            IsShootingHeld = false;
+            IsShootingReleased = false;
         }
 
         private void ApplyQueuedWeaponSwitchButtons()

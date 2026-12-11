@@ -326,6 +326,7 @@ namespace iStick2War_V2
             AudioManager_V2.StopContinuousWeaponShot(WeaponType.None);
             _view.StopShoot();
             _view.RefreshWeaponVisualsForCurrentState();
+            WeaponChangeHud_V2.ShowWeaponSwitch(_model.currentWeaponDefinition);
         }
 
         // -------------------------

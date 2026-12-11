@@ -178,6 +178,11 @@ namespace iStick2War_V2
 
         private static bool IsBlockedUiTouch(int fingerId, Vector2 screenPosition)
         {
+            if (PhoneWeaponArrowsCanvasLayout_V2.IsScreenPointOverWeaponSwitchButton(screenPosition))
+            {
+                return true;
+            }
+
             if (EventSystem.current == null)
             {
                 return false;
@@ -189,6 +194,15 @@ namespace iStick2War_V2
             }
 
             return EventSystem.current.IsPointerOverGameObject();
+        }
+
+        // Clears shoot-held state after a UI tap (weapon arrows). Keeps last aim screen point so
+        // HeroView_V2 does not fall back to mousePosition and bend the aim pose backwards.
+        public void ClearCombatTouchAfterUiTap()
+        {
+            _combatTouchHeld = false;
+            _combatTouchBeganThisFrame = false;
+            _combatTouchEndedThisFrame = false;
         }
 
         private void ClearCombatTouchState()

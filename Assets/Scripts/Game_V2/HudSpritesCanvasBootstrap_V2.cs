@@ -25,6 +25,13 @@ namespace iStick2War_V2
         [SerializeField] private float _pauseSpriteFill = 0.85f;
         [SerializeField] private float _heartSizeCanvasUnits = 48f;
         [SerializeField] private float _heartSpacingCanvasUnits = 8f;
+        // Extra inset from safe-area top-right so hearts clear notches / curved display corners on phones.
+        [SerializeField] private Vector2 _heartTopRightInsetCanvasUnits = new Vector2(24f, 20f);
+        [SerializeField] private Vector2 _heartTopRightInsetMobileCanvasUnits = new Vector2(56f, 44f);
+
+        private RectTransform _heartAnchorSlot;
+        private Vector2Int _lastHeartLayoutScreenSize;
+        private Rect _lastHeartLayoutSafeArea;
 
         private void Awake()
         {
@@ -50,9 +57,30 @@ namespace iStick2War_V2
 
             if (_overlayTopRight != null && _heartLifeBarHost != null)
             {
-                RectTransform slot = CreateAnchorSlot(spriteSafeArea, "TopRight", _overlayTopRight);
-                ReparentHostFillParentTopRight(_heartLifeBarHost, slot);
+                _heartAnchorSlot = CreateAnchorSlot(spriteSafeArea, "TopRight", _overlayTopRight);
+                ApplyHeartSlotInset(_heartAnchorSlot);
+                ReparentHostFillParentTopRight(_heartLifeBarHost, _heartAnchorSlot);
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (_heartAnchorSlot == null)
+            {
+                return;
+            }
+
+            Rect safeArea = Screen.safeArea;
+            Vector2Int screenSize = new Vector2Int(Screen.width, Screen.height);
+            if (screenSize == _lastHeartLayoutScreenSize && safeArea == _lastHeartLayoutSafeArea)
+            {
+                return;
+            }
+
+            ApplyHeartSlotInset(_heartAnchorSlot);
+            ApplySpriteLayout();
+            _lastHeartLayoutScreenSize = screenSize;
+            _lastHeartLayoutSafeArea = safeArea;
         }
 
         private void Start()
@@ -69,6 +97,25 @@ namespace iStick2War_V2
             EnsureOverlayCanvasVisible();
             GameplayHudLayoutUtility_V2.EnsureGameplayHudLayoutReady(transform);
             ApplySpriteLayout();
+        }
+
+        private Vector2 ResolveHeartTopRightInset()
+        {
+            return GamePlatform_V2.UseMobileGameplayRules
+                ? _heartTopRightInsetMobileCanvasUnits
+                : _heartTopRightInsetCanvasUnits;
+        }
+
+        private void ApplyHeartSlotInset(RectTransform slot)
+        {
+            if (slot == null || _overlayTopRight == null)
+            {
+                return;
+            }
+
+            Vector2 inset = ResolveHeartTopRightInset();
+            Vector2 basePosition = _overlayTopRight.anchoredPosition;
+            slot.anchoredPosition = new Vector2(basePosition.x - inset.x, basePosition.y - inset.y);
         }
 
         private void ApplySpriteLayout()

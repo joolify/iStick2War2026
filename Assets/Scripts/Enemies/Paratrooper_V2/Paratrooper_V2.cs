@@ -2757,12 +2757,36 @@ public class Paratrooper : MonoBehaviour
         return _landingPointLayer >= 0 && layer == _landingPointLayer;
     }
 
-    private void ValidateBodyPartSetup()
+    // Grenade / run use full-body clips; frozen MP40 hitboxes otherwise sit off the visible mesh.
+    public void SetBodyPartBoundingBoxFollowersLive(bool live)
+    {
+        EnsureBodyPartsCached();
+        if (_bodyParts == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _bodyParts.Length; i++)
+        {
+            ParatrooperBodyPart_V2 part = _bodyParts[i];
+            if (part != null)
+            {
+                part.SetLiveBoundingBoxFollower(live);
+            }
+        }
+    }
+
+    private void EnsureBodyPartsCached()
     {
         if (_bodyParts == null || _bodyParts.Length == 0)
         {
             _bodyParts = GetComponentsInChildren<ParatrooperBodyPart_V2>(true);
         }
+    }
+
+    private void ValidateBodyPartSetup()
+    {
+        EnsureBodyPartsCached();
 
         int total = _bodyParts != null ? _bodyParts.Length : 0;
         int missingCollider = 0;

@@ -636,6 +636,7 @@ namespace iStick2War_V2
         {
             AudioManager_V2.EnsureInstance();
             EnsureMobileGameplayBootstrap();
+            WeaponChangeHud_V2.EnsureInitializedFromScene();
             ResetRunLivesForNewRun();
             EnsureHeartLifeBar();
             EnsureGameOverContinueUi();
@@ -5170,6 +5171,7 @@ namespace iStick2War_V2
             }
 
             Canvas.ForceUpdateCanvases();
+            WeaponChangeHud_V2.RefreshForGameplay();
         }
 
         private static void HideGameplayHudChrome()

@@ -60,6 +60,8 @@ namespace iStick2War_V2
         [SerializeField] private float _projectileLifetime = 5f;
 
         [Header("Presentation")]
+        [Tooltip("Optional HUD icon for weapon-switch toast and other UI (e.g. Colt 45, not in shop).")]
+        [SerializeField] private Sprite _uiPreviewSprite;
         [SerializeField] private AnimationReferenceAsset _idleAnimation;
         [SerializeField] private AnimationReferenceAsset _aimAnimation;
         [SerializeField] private AnimationReferenceAsset _shootAnimation;
@@ -85,6 +87,7 @@ namespace iStick2War_V2
         public GameObject ProjectilePrefab => _projectilePrefab;
         public float ProjectileSpeed => Mathf.Max(0.1f, _projectileSpeed);
         public float ProjectileLifetime => Mathf.Max(0.1f, _projectileLifetime);
+        public Sprite UiPreviewSprite => _uiPreviewSprite;
         public AnimationReferenceAsset IdleAnimation => _idleAnimation;
         public AnimationReferenceAsset AimAnimation => _aimAnimation;
         public AnimationReferenceAsset ShootAnimation => _shootAnimation;

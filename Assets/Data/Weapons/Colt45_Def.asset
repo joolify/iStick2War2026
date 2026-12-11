@@ -35,3 +35,4 @@ MonoBehaviour:
   _jumpAnimation: {fileID: 11400000, guid: e5bd9e53db0377f418e9779e736e9b2f, type: 2}
   _reloadAnimation: {fileID: 11400000, guid: fb907fc0399d30949aaac6d6daad3667, type: 2}
   _dryFireAnimation: {fileID: 0}
+  _uiPreviewSprite: {fileID: 8117030905658392578, guid: 7dab0554bb9b079498cea9cd913805d5, type: 3}

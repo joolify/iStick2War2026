@@ -114,7 +114,7 @@ namespace iStick2War_V2
         [SerializeField] private ParticleSystem _flamethrowerTestPs;
         [SerializeField] private float _flamethrowerVfxAngleOffsetDegrees;
         [Header("Flamethrower spray tuning")]
-        [Tooltip("Max flamethrower reach as a fraction of orthographic view edge distance along the aim ray (0.7 = ~70% of game view).")]
+        [Tooltip("Max flamethrower reach as a fraction of orthographic view edge distance along the aim ray (0.805 = ~80.5% of game view).")]
         [SerializeField] private float _flamethrowerViewReachFraction = HeroCombatCameraReach_V2.DefaultFlamethrowerViewReachFraction;
         [SerializeField] private float _flamethrowerSprayDistanceMeters = 10f;
         [SerializeField] private float _flamethrowerSprayTravelSeconds = 0.22f;
@@ -388,25 +388,24 @@ namespace iStick2War_V2
 
             float aimPlaneZ = _skeletonAnimation != null ? _skeletonAnimation.transform.position.z : 0f;
             Vector3 screen;
-            if (GamePlatform_V2.UseMobileGameplayRules &&
-                MobileGameplayTouchInput_V2.Instance != null &&
-                MobileGameplayTouchInput_V2.Instance.TryGetCombatAimScreenPoint(out Vector2 touchScreen))
+            if (GamePlatform_V2.UseMobileGameplayRules)
             {
-                screen = touchScreen;
-            }
-            else
-            {
-                screen = Input.mousePosition;
+                if (MobileGameplayTouchInput_V2.Instance != null &&
+                    MobileGameplayTouchInput_V2.Instance.TryGetCombatAimScreenPoint(out Vector2 touchScreen))
+                {
+                    screen = touchScreen;
+                    screen.z = cam.WorldToScreenPoint(new Vector3(0f, 0f, aimPlaneZ)).z;
+                    Vector3 touchWorld = cam.ScreenToWorldPoint(screen);
+                    return new Vector2(touchWorld.x, touchWorld.y);
+                }
+
+                return ResolveMobileIdleAimWorldPoint();
             }
 
+            screen = Input.mousePosition;
             screen.z = cam.WorldToScreenPoint(new Vector3(0f, 0f, aimPlaneZ)).z;
             Vector3 w = cam.ScreenToWorldPoint(screen);
             Vector2 mouseWorld = new Vector2(w.x, w.y);
-
-            if (GamePlatform_V2.UseMobileGameplayRules)
-            {
-                return mouseWorld;
-            }
 
             float sensitivity = GameSettings_V2.MouseSensitivity;
             if (Mathf.Approximately(sensitivity, 1f))
@@ -416,6 +415,15 @@ namespace iStick2War_V2
 
             Vector2 pivot = cam.transform.position;
             return pivot + (mouseWorld - pivot) * sensitivity;
+        }
+
+        // Neutral forward aim when mobile has no combat touch yet (e.g. first weapon pick at wave start).
+        private Vector2 ResolveMobileIdleAimWorldPoint()
+        {
+            Vector2 hero = transform.position;
+            bool facingRight = _skeletonAnimation == null || _skeletonAnimation.Skeleton.ScaleX >= 0f;
+            float ahead = facingRight ? 6f : -6f;
+            return new Vector2(hero.x + ahead, hero.y + 1f);
         }
 
         private Vector2 ClampFlamethrowerAimWorldPoint(Vector2 rawAimWorld)
@@ -1748,7 +1756,7 @@ namespace iStick2War_V2
                 return baseStrength;
             }
 
-            // Same fraction as gameplay reach: full force at 1.0, ~70% travel at 0.7.
+            // Same fraction as gameplay reach: full force at 1.0, scaled by view reach fraction.
             return baseStrength * FlamethrowerViewReachFraction;
         }
 

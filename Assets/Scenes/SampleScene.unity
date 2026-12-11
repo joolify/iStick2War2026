@@ -9684,7 +9684,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: iStick2War.Game::iStick2War_V2.MobileGameplayBootstrap_V2
   _forceMobileInEditor: 1
   _showWeaponArrowsOnDesktop: 1
-  _showReloadUiOnDesktop: 1
   _ensureEventSystem: 1
 --- !u!1001 &810967347
 PrefabInstance:
@@ -16266,6 +16265,8 @@ MonoBehaviour:
   _pauseSpriteFill: 0.85
   _heartSizeCanvasUnits: 48
   _heartSpacingCanvasUnits: 8
+  _heartTopRightInsetCanvasUnits: {x: 24, y: 20}
+  _heartTopRightInsetMobileCanvasUnits: {x: 56, y: 44}
 --- !u!1 &1504774664
 GameObject:
   m_ObjectHideFlags: 0
@@ -17994,7 +17995,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: iStick2War.Game::iStick2War_V2.PhoneWeaponArrowsCanvasLayout_V2
   _leftPadding: 48
-  _bottomPadding: 36
   _buttonSize: 112
   _buttonSpacing: 16
   _showOnDesktopForTesting: 1
@@ -18624,7 +18624,7 @@ GameObject:
   - component: {fileID: 1739739993}
   - component: {fileID: 1739739992}
   m_Layer: 5
-  m_Name: RightArrowButton
+  m_Name: DownArrowButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18713,7 +18713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 767069337337205115, guid: fdd5dcd2df40eff49aa7a3f793ff3dc1, type: 3}
+  m_Sprite: {fileID: -8516193882464038245, guid: 64c79351eee4d8e4ba2ee0621b2eaf4d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -22800,7 +22800,7 @@ GameObject:
   - component: {fileID: 2123354273}
   - component: {fileID: 2123354272}
   m_Layer: 5
-  m_Name: LeftArrowButton
+  m_Name: UpArrowButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22889,7 +22889,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -254267079344088968, guid: 7d903120eb323ac4eb83014fe393f49c, type: 3}
+  m_Sprite: {fileID: 1971738423993067291, guid: 5c2492bdfc7c3df42ac126ef3298363c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

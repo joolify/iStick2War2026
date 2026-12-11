@@ -840,6 +840,7 @@ namespace iStick2War_V2
             HideMainMenuButtonsForSettings();
             EnsureOverlayUiCanvasesVisible(_settingsPanel);
             EnsureSettingsPanelLayout();
+            SettingsGridLayout_V2.EnsureApplied(_settingsPanel);
             EnsureUiNavButton("Settings_Btn_GoBack", MainMenuNavButton_V2.MenuAction.CloseSettings);
             AudioManager_V2.PlaySettingsSuccess();
         }

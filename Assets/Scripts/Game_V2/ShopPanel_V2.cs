@@ -469,6 +469,39 @@ namespace iStick2War_V2
             return 1f;
         }
 
+        public bool TryResolveWeaponPreviewSprite(HeroWeaponDefinition_V2 weaponDefinition, out Sprite sprite)
+        {
+            sprite = null;
+            if (weaponDefinition == null || _shopOffers == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < _shopOffers.Count; i++)
+            {
+                ShopOfferConfig_V2 row = _shopOffers[i];
+                if (row == null || row.PreviewObject == null)
+                {
+                    continue;
+                }
+
+                HeroWeaponDefinition_V2 rowWeapon = row.Weapon;
+                if (rowWeapon == null ||
+                    (rowWeapon != weaponDefinition && rowWeapon.WeaponType != weaponDefinition.WeaponType))
+                {
+                    continue;
+                }
+
+                sprite = ResolvePreviewSprite(row.PreviewObject);
+                if (sprite != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private static Sprite ResolvePreviewSprite(GameObject previewRoot)
         {
             if (previewRoot == null)

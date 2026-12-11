@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2a1c4e6b9d3f7485a2c1e0d4b6f8a2, type: 3}
+  m_Name: WeaponHudPreviewCatalog_V2
+  m_EditorClassIdentifier: iStick2War.Game::iStick2War_V2.WeaponHudPreviewCatalog_V2
+  _entries:
+  - weaponType: 3
+    sprite: {fileID: 8117030905658392578, guid: 7dab0554bb9b079498cea9cd913805d5, type: 3}
+  - weaponType: 1
+    sprite: {fileID: 21300000, guid: 530635853315fb64a901c8dd3ffc650a, type: 3}
+  - weaponType: 4
+    sprite: {fileID: 21300000, guid: cda215ed12454614ab4b92a0eba5426d, type: 3}
+  - weaponType: 5
+    sprite: {fileID: 21300000, guid: cdffb614b951c3743955c82f870473aa, type: 3}
+  - weaponType: 7
+    sprite: {fileID: 21300000, guid: afe4aae7a4cfab94e8b7493dc75901b2, type: 3}
+  - weaponType: 8
+    sprite: {fileID: 21300000, guid: e38852bb0b59e554eb4724267f567ce9, type: 3}
+  - weaponType: 12
+    sprite: {fileID: 21300000, guid: 4f8944c57ad46de42bfe44a5cecd3a78, type: 3}
+  - weaponType: 13
+    sprite: {fileID: 21300000, guid: 7b8bf85fb00b30e45b8359e52ca7b900, type: 3}

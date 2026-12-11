@@ -51,6 +51,8 @@ namespace iStick2War_V2
             {
                 MobileReloadCanvas_V2.HideReloadCanvasInScene();
             }
+
+            WeaponChangeHud_V2.EnsureInitializedFromScene();
         }
 
         private static void EnsureEventSystemExists()

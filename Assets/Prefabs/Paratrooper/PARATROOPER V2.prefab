@@ -634,7 +634,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParatrooperWeaponSystem_V2
   _fireCooldown: 0.14
   _range: 100
-  _baseDamage: 9
+  _baseDamage: 5
   _whatToHit:
     serializedVersion: 2
     m_Bits: 64

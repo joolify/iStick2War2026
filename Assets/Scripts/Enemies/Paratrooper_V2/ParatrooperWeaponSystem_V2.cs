@@ -48,7 +48,8 @@ public class ParatrooperWeaponSystem_V2 : MonoBehaviour
     [Header("Shooting")]
     [SerializeField] private float _fireCooldown = 0.14f;
     [SerializeField] private float _range = 100f;
-    [SerializeField] private int _baseDamage = 9;
+    // MP40 hit-scan damage per shot (bunker + hero). Ground troopers share this prefab/system.
+    [SerializeField] private int _baseDamage = 5;
     [SerializeField] private LayerMask _whatToHit = 0;
     [Header("Debug")]
     [Tooltip("Hard-block MP40 shot execution (useful when testing grenade-only flow).")]
